@@ -1,0 +1,20 @@
+[INFO] [1796068943.772879061] [training_patrol]: CONFIG /home/tlfox/venom_cpp_basics/training/04-nav2/config/patrol_unreachable.yaml
+[INFO] [1796068943.773204314] [training_patrol]: ORDER B -> OUTSIDE -> C
+[INFO] [1796068944.277325433] [training_patrol]: START [1/3] B: {'x': -0.2, 'y': -0.55, 'yaw': 0.0}
+[INFO] [1796068944.279463719] [training_patrol]: ACCEPTED B; waiting for final result (not arrival yet)
+[INFO] [1796068944.280877734] [training_patrol]: TRACK B: remaining=0.00m recoveries=0
+[INFO] [1796068947.290071634] [training_patrol]: TRACK B: remaining=0.95m recoveries=0
+[INFO] [1796068950.302113326] [training_patrol]: TRACK B: remaining=0.58m recoveries=0
+[INFO] [1796068953.310228354] [training_patrol]: TRACK B: remaining=0.25m recoveries=0
+[INFO] [1796068953.330281856] [training_patrol]: RESULT B: SUCCEEDED elapsed=9.1s error_code=0 
+[INFO] [1796068953.330496520] [training_patrol]: START [2/3] OUTSIDE: {'x': 6.0, 'y': 6.0, 'yaw': 0.0}
+[INFO] [1796068953.332118298] [training_patrol]: ACCEPTED OUTSIDE; waiting for final result (not arrival yet)
+[INFO] [1796068953.335007074] [training_patrol]: TRACK OUTSIDE: remaining=0.00m recoveries=0
+[INFO] [1796068956.344311537] [training_patrol]: TRACK OUTSIDE: remaining=0.00m recoveries=5
+[INFO] [1796068959.352271804] [training_patrol]: TRACK OUTSIDE: remaining=0.00m recoveries=7
+[INFO] [1796068962.362821573] [training_patrol]: TRACK OUTSIDE: remaining=0.00m recoveries=7
+[INFO] [1796068965.372276491] [training_patrol]: TRACK OUTSIDE: remaining=0.00m recoveries=9
+[INFO] [1796068968.374663503] [training_patrol]: TRACK OUTSIDE: remaining=0.00m recoveries=13
+[INFO] [1796068971.052721372] [training_patrol]: RESULT OUTSIDE: ABORTED elapsed=17.7s error_code=208 
+[ERROR] [1796068971.052948303] [training_patrol]: PATROL FAILED; stop policy, remaining points will not be sent
+[INFO] [1796068971.053416588] [training_patrol]: RESULTS /home/tlfox/Desktop/作业5/选做_自动巡逻/运行记录/unreachable.json

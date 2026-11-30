@@ -1,0 +1,38 @@
+[INFO] [1796068862.810007150] [training_patrol]: CONFIG /home/tlfox/venom_cpp_basics/training/04-nav2/config/patrol_modified.yaml
+[INFO] [1796068862.810278700] [training_patrol]: ORDER D -> C -> B -> A
+[INFO] [1796068864.314919246] [training_patrol]: START [1/4] D: {'x': 1.8, 'y': -0.55, 'yaw': 0.0}
+[INFO] [1796068864.320175087] [training_patrol]: ACCEPTED D; waiting for final result (not arrival yet)
+[INFO] [1796068864.322585602] [training_patrol]: TRACK D: remaining=0.00m recoveries=0
+[INFO] [1796068867.322986265] [training_patrol]: TRACK D: remaining=0.85m recoveries=0
+[INFO] [1796068870.334135979] [training_patrol]: TRACK D: remaining=0.62m recoveries=0
+[INFO] [1796068873.341313460] [training_patrol]: TRACK D: remaining=0.27m recoveries=0
+[INFO] [1796068875.721853031] [training_patrol]: RESULT D: SUCCEEDED elapsed=11.4s error_code=0 
+[INFO] [1796068875.722114513] [training_patrol]: START [2/4] C: {'x': 1.866142, 'y': 0.490657, 'yaw': 0.0}
+[INFO] [1796068875.723436641] [training_patrol]: ACCEPTED C; waiting for final result (not arrival yet)
+[INFO] [1796068875.726220963] [training_patrol]: TRACK C: remaining=0.00m recoveries=0
+[INFO] [1796068878.735645000] [training_patrol]: TRACK C: remaining=0.81m recoveries=0
+[INFO] [1796068881.745299722] [training_patrol]: TRACK C: remaining=0.51m recoveries=0
+[INFO] [1796068884.745778115] [training_patrol]: TRACK C: remaining=0.26m recoveries=0
+[INFO] [1796068886.375705168] [training_patrol]: RESULT C: SUCCEEDED elapsed=10.7s error_code=0 
+[INFO] [1796068886.375911540] [training_patrol]: START [3/4] B: {'x': -0.2, 'y': -0.55, 'yaw': 0.0}
+[INFO] [1796068886.376894728] [training_patrol]: ACCEPTED B; waiting for final result (not arrival yet)
+[INFO] [1796068886.378193755] [training_patrol]: TRACK B: remaining=0.00m recoveries=0
+[INFO] [1796068889.387480149] [training_patrol]: TRACK B: remaining=2.62m recoveries=0
+[INFO] [1796068892.387618708] [training_patrol]: TRACK B: remaining=2.32m recoveries=0
+[INFO] [1796068895.388115475] [training_patrol]: TRACK B: remaining=1.97m recoveries=0
+[INFO] [1796068898.397748554] [training_patrol]: TRACK B: remaining=1.60m recoveries=0
+[INFO] [1796068901.398512155] [training_patrol]: TRACK B: remaining=1.25m recoveries=0
+[INFO] [1796068904.408658650] [training_patrol]: TRACK B: remaining=0.87m recoveries=0
+[INFO] [1796068907.418094717] [training_patrol]: TRACK B: remaining=0.52m recoveries=0
+[INFO] [1796068910.427580279] [training_patrol]: TRACK B: remaining=0.36m recoveries=0
+[INFO] [1796068912.088935700] [training_patrol]: RESULT B: SUCCEEDED elapsed=25.7s error_code=0 
+[INFO] [1796068912.089329063] [training_patrol]: START [4/4] A: {'x': -1.6, 'y': -0.55, 'yaw': 0.0}
+[INFO] [1796068912.090900300] [training_patrol]: ACCEPTED A; waiting for final result (not arrival yet)
+[INFO] [1796068912.092132593] [training_patrol]: TRACK A: remaining=0.00m recoveries=0
+[INFO] [1796068915.101403993] [training_patrol]: TRACK A: remaining=1.03m recoveries=0
+[INFO] [1796068918.102150416] [training_patrol]: TRACK A: remaining=0.90m recoveries=0
+[INFO] [1796068921.111744079] [training_patrol]: TRACK A: remaining=0.60m recoveries=0
+[INFO] [1796068924.122333940] [training_patrol]: TRACK A: remaining=0.30m recoveries=0
+[INFO] [1796068926.192170748] [training_patrol]: RESULT A: SUCCEEDED elapsed=14.1s error_code=0 
+[INFO] [1796068926.192572883] [training_patrol]: PATROL ALL_SUCCEEDED: every waypoint returned SUCCEEDED
+[INFO] [1796068926.193278574] [training_patrol]: RESULTS /home/tlfox/Desktop/作业5/选做_自动巡逻/运行记录/modified.json

@@ -1,0 +1,9 @@
+frame_id: map
+action_name: /navigate_to_pose
+server_timeout_sec: 30.0
+goal_timeout_sec: 180.0
+order: [B, OUTSIDE, C]
+points:
+  B: {x: -0.2, y: -0.55, yaw: 0.0}
+  OUTSIDE: {x: 6.0, y: 6.0, yaw: 0.0}
+  C: {x: 1.866142, y: 0.490657, yaw: 0.0}

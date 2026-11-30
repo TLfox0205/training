@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "source_sha256": "d1c6845a3d5007ab12eea3a65b52ec725d542151c33d1b19bb020016e1b018ef",
+  "environment": "Ubuntu 24.04 / ROS 2 Jazzy / Gazebo Sim 8 / Nav2 MPPI",
+  "nav2_params": "config/nav2_speed_slow.yaml",
+  "recording": "Continuous Xvfb desktop capture of real RViz and real VTE terminal connected to the running Gazebo/Nav2; no compositing, speed changes or cuts.",
+  "scenes": {
+    "normal": {
+      "exit_code": 0,
+      "video": "patrol_normal.webm",
+      "duration_sec": 65.9,
+      "frames_decoded": 659,
+      "fps": 10.0,
+      "bytes": 9260040,
+      "sha256": "1be739f90b0e9bc5994012698796959f860b5a9314797f49c76b4eb6883a77ce"
+    },
+    "modified": {
+      "exit_code": 0,
+      "video": "patrol_modified.webm",
+      "duration_sec": 81.7,
+      "frames_decoded": 817,
+      "fps": 10.0,
+      "bytes": 12642880,
+      "sha256": "52e98123d030245ea6a1b5674cec1832dabd4b440bf62175f1f4f9937e0135ad"
+    },
+    "unreachable": {
+      "exit_code": 1,
+      "video": "patrol_unreachable.webm",
+      "duration_sec": 40.4,
+      "frames_decoded": 404,
+      "fps": 10.0,
+      "bytes": 5278730,
+      "sha256": "defd6236816ef05e27f80fd6ca969a0aa0488696624e26099b1b012c9038f749"
+    }
+  }
+}

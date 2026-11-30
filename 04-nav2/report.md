@@ -2,7 +2,7 @@
 
 - 姓名：孙浩然
 - 学号：26361104
-- 完成的作业项：必做 A、B、C、D；另完成正文速度上限对照练习。自动巡逻选做未完成。
+- 完成的作业项：必做 A、B、C、D；正文速度上限对照练习；自动巡逻选做（三个场景已实测并录屏）。
 - 实验日期：2026 年 11 月 30 日至 12 月 1 日。
 - 实验环境：Ubuntu 24.04、ROS2 Jazzy、Gazebo Sim、RViz2。按讲义附录 C 使用 Jazzy 适配步骤，控制器为 MPPI。
 
@@ -205,4 +205,32 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 ## 选做：自动巡逻节点
 
-本次未完成自动巡逻选做，无对应源码和三场景验收录屏。上面的速度对照是正文练习，不作为自动巡逻选做提交。
+源码：[patrol_node.py](patrol_node/patrol_node.py)。依赖、构建方式、仿真与三轮准确启动命令见 [运行说明](patrol_node/README.md)。使用 Python ActionClient 逐点调用 NavigateToPose，点位和顺序从 YAML 读取；收到 Goal 接受应答后继续等待最终结果，不把“已发送”当成“已到达”。
+
+三轮在同一 Gazebo/Nav2 仿真中连续运行，使用慢速配置 `nav2_speed_slow.yaml` 和仿真时钟。第二轮与第一轮使用相同源码，只更换点位配置。耗时为程序测得的每段墙钟时间，不与前面 RViz 时间读数混用。
+
+| 场景 | 配置与顺序 | 最终结果 | 进程退出码 |
+| --- | --- | --- | --- |
+| 正常巡逻 | [patrol_abc.yaml](config/patrol_abc.yaml)：A → B → C | A、B、C 全部 SUCCEEDED | 0 |
+| 修改配置 | [patrol_modified.yaml](config/patrol_modified.yaml)：D → C → B → A | D、C、B、A 全部 SUCCEEDED | 0 |
+| 不可达目标 | [patrol_unreachable.yaml](config/patrol_unreachable.yaml)：B → OUTSIDE → C | B 成功；OUTSIDE 为 ABORTED，错误码 208；C 未发送 | 1（预期） |
+
+正常组每段耗时约 A 1.5 s、B 11.8 s、C 27.0 s；修改配置组约 D 11.4 s、C 10.7 s、B 25.7 s、A 14.1 s。不可达组 B 约 9.1 s，OUTSIDE 约 17.7 s 后最终失败。完整最终状态、配置 SHA-256 和原始终端日志见 [verification](patrol_node/verification/)。
+
+失败点 `(6.0, 6.0)` 位于封闭外墙之外，距地图已知可通行区约 5.87 m，超过要求的 0.6 m。Nav2 尝试恢复后最终返回失败，程序采用**立即停止后续巡逻**的策略：保留错误码，不无限重试，不发送 C，`all_succeeded` 为 false。选择停止是为了让不可达点被明确处理，避免后续成功掩盖本轮失败。超时或用户中断时也尝试取消当前任务。
+
+一个值得注意的现象是，不可达点反馈中的 `distance_remaining` 曾为 0，但最终结果是 ABORTED。因此程序只按 Action 最终状态判定成败，不按剩余距离是否为零判断到达。
+
+### 连续验收录屏
+
+每段包含所用配置、启动命令、真实 RViz 运动过程和终端最终结果。录屏在独立显示环境中捕获真实 RViz 与终端，连接实际运行的 Gazebo/Nav2，未拼接或变速。视频作为 GitHub Release 附件保存，不进入 Git 历史。
+
+- [场景一：正常 A→B→C](https://github.com/TLfox0205/training/releases/download/nav2-patrol-20261201/patrol_normal.webm)
+- [场景二：仅修改配置 D→C→B→A](https://github.com/TLfox0205/training/releases/download/nav2-patrol-20261201/patrol_modified.webm)
+- [场景三：不可达点失败后停止](https://github.com/TLfox0205/training/releases/download/nav2-patrol-20261201/patrol_unreachable.webm)
+
+![正常巡逻最终结果](images/patrol_normal.png)
+
+![修改配置后的最终结果](images/patrol_modified.png)
+
+![不可达点最终失败并停止](images/patrol_unreachable.png)

@@ -1,0 +1,48 @@
+{
+  "config": "/home/tlfox/venom_cpp_basics/training/04-nav2/config/patrol_modified.yaml",
+  "config_sha256": "e65d9cb961422cb8f6ca04fc0e212fa8ea71b39dd52c1c3ba64389f523d5112c",
+  "order": [
+    "D",
+    "C",
+    "B",
+    "A"
+  ],
+  "failure_policy": "stop",
+  "results": [
+    {
+      "name": "D",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "elapsed_sec": 11.40365964900002
+    },
+    {
+      "name": "C",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "elapsed_sec": 10.652551315999972
+    },
+    {
+      "name": "B",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "elapsed_sec": 25.71149655199997
+    },
+    {
+      "name": "A",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "elapsed_sec": 14.101215078999985
+    }
+  ],
+  "all_succeeded": true,
+  "failure_reason": "",
+  "not_attempted": []
+}

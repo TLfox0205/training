@@ -1,0 +1,33 @@
+{
+  "config": "/home/tlfox/venom_cpp_basics/training/04-nav2/config/patrol_unreachable.yaml",
+  "config_sha256": "3545843e224e742c3a3576d14e0d191a4187d73874369990f10756486c14e7be",
+  "order": [
+    "B",
+    "OUTSIDE",
+    "C"
+  ],
+  "failure_policy": "stop",
+  "results": [
+    {
+      "name": "B",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "elapsed_sec": 9.051322322000033
+    },
+    {
+      "name": "OUTSIDE",
+      "status": "ABORTED",
+      "action_status": 6,
+      "error_code": 208,
+      "error_msg": "",
+      "elapsed_sec": 17.721206013000028
+    }
+  ],
+  "all_succeeded": false,
+  "failure_reason": "OUTSIDE: ABORTED",
+  "not_attempted": [
+    "C"
+  ]
+}
